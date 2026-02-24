@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  password  String
+  role      String   @default("USER") // USER, ADMIN
+  surveys   Survey[]
+}
+
+model Survey {
+  id              String       @id @default(uuid())
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  status          String       @default("DRAFT") // DRAFT, SUBMITTED
+  
+  // General Info
+  clientName      String
+  projectName     String
+  companySize     String
+  projectBudget   Float
+  
+  createdBy       String
+  user            User         @relation(fields: [createdBy], references: [id])
+  items           SurveyItem[]
+}
+
+model SurveyItem {
+  id                    String       @id @default(uuid())
+  surveyId              String
+  survey                Survey       @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  
+  section               String
+  problemText           String
+  
+  // Solution Details
+  previousSolution      Boolean?
+  willDevelopSolution   Boolean?
+  technology            String?
+  functionalities       String?
+  description           String?
+  
+  attachments           Attachment[]
+}
+
+model Attachment {
+  id              String     @id @default(uuid())
+  surveyItemId    String
+  surveyItem      SurveyItem @relation(fields: [surveyItemId], references: [id], onDelete: Cascade)
+  
+  filename        String
+  url             String
+  mimeType        String
+  size            Int
+}

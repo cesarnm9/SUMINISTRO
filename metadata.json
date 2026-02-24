@@ -1,0 +1,5 @@
+{
+  "name": "SGS Supply Chain Survey",
+  "description": "Aplicación interna para la realización de encuestas de cadena de suministro con integración de Microsoft Entra ID y análisis de datos.",
+  "requestFramePermissions": []
+}
